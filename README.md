@@ -80,9 +80,11 @@ Les fichiers SQL fournis dans `database.zip` ne contiennent que des instructions
      ```bash
      php bin/console security:hash-password
      ```
-   - Mettez à jour le compte en base (conservez impérativement les apostrophes autour du hash pour éviter que le shell n'interprète les caractères `$`) :
+   - Enregistrez ce hash comme mot de passe du compte `ina@zaoui.com` dans la base de données. Remplacez `<votre_hash_bcrypt>` par le hash obtenu.
      ```bash
-     docker exec -i inazaoui_db psql -U postgres -d inazaoui_db -c "UPDATE \"user\" SET password = '<votre_hash_bcrypt>' WHERE email = 'ina@zaoui.com';"
+     docker exec -i inazaoui_db psql -U postgres -d inazaoui_db <<'SQL'
+     UPDATE "user" SET password = '<votre_hash_bcrypt>' WHERE email = 'ina@zaoui.com';
+     SQL
      ```
 
 ### 4. Extraire et configurer les médias (Images WebP)

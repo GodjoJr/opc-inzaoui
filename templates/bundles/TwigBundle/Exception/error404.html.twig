@@ -1,0 +1,20 @@
+{% extends 'front.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block front %}
+    <div class="row justify-content-center">
+        <div class="col-8">
+            <div class="d-flex flex-column justify-content-center align-items-start gap-3 py-5">
+                <h2 class="about-title">Page introuvable</h2>
+                <p class="about-description">
+                    La page que vous cherchez n'existe pas ou n'est plus disponible.
+                </p>
+                <div class="d-flex gap-3">
+                    <a class="btn btn-primary" href="{{ path('home') }}">Retour à l'accueil</a>
+                    <a class="btn btn-outline-primary" href="{{ path('portfolio') }}">Voir le portfolio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
